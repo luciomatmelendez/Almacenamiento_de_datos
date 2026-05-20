@@ -1,0 +1,69 @@
+// CONSULTAS 
+ 
+// C1 
+//Cuáles son los Intereses que más definen los lugares visitados por un usuario específico?
+MATCH (u:Usuario {id:'U08'})-[:VISITÓ]->(l:Lugar)-[:DEFINE_ESTILO]->(i:Interes)
+RETURN i.nombre AS interes, COUNT(l) AS total_lugares
+ORDER BY total_lugares DESC;
+ 
+// C2 
+// Qué lugares de una ciudad específica ha visitado un turista y cuáles tiene como favoritos?
+//
+MATCH (u:Usuario {id:'U10'})-[v:VISITÓ]->(l:Lugar)-[:SITUADO_EN]->(c:Ciudad {id:'C04'})
+RETURN l.nombre AS lugar, l.tipo AS tipo, v.puntuacion AS puntuacion, v.es_favorito AS es_favorito
+ORDER BY v.es_favorito DESC, v.puntuacion DESC;
+ 
+// C3 
+// Cuáles son los lugares más populares en una ciudad determinada?
+// Parámetro: cambiar 'C01' por la ciudad deseada
+MATCH (u:Usuario)-[:VISITÓ]->(l:Lugar)-[:SITUADO_EN]->(c:Ciudad {id:'C01'})
+RETURN l.nombre AS lugar, l.tipo AS tipo, COUNT(u) AS total_visitas, l.popularidad_actual AS popularidad
+ORDER BY total_visitas DESC, popularidad DESC;
+ 
+// C4
+// Qué alojamientos tienen presencia o sucursales en más de tres ciudades?
+MATCH (a:Alojamiento)-[:LOCALIZADO_EN]->(c:Ciudad)
+WITH a, COUNT(DISTINCT c) AS num_ciudades
+WHERE num_ciudades > 3
+RETURN a.nombre AS alojamiento, a.tipo AS tipo, num_ciudades
+ORDER BY num_ciudades DESC;
+
+// C5
+// Recomendar Lugares basándose en los Intereses de los sitios ya visitados que no conozca
+
+MATCH (u:Usuario {id:'U18'})-[:VISITÓ]->(visitado:Lugar)-[:DEFINE_ESTILO]->(i:Interes)<-[:DEFINE_ESTILO]-(recomendado:Lugar)
+WHERE NOT (u)-[:VISITÓ]->(recomendado)
+  AND visitado <> recomendado
+RETURN recomendado.nombre AS lugar_recomendado,
+       recomendado.tipo AS tipo,
+       recomendado.calificacion_avg AS calificacion,
+       COLLECT(DISTINCT i.nombre) AS intereses_compartidos,
+       COUNT(DISTINCT i) AS afinidad
+ORDER BY afinidad DESC, recomendado.calificacion_avg DESC;
+ 
+// C6
+// Recomendar eventos próximos basándose en la relación AFÍN_A del usuario
+MATCH (u:Usuario {id:'U02'})-[af:AFÍN_A]->(i:Interes)<-[:PROMUEVE]-(e:Evento)
+WHERE e.sold_out = false
+  AND NOT (u)-[:VISITÓ]->(:Lugar)<-[:OCURRE_EN]-(e)
+RETURN e.nombre AS evento,
+       e.tipo AS tipo,
+       e.fecha_inicio AS inicio,
+       e.fecha_fin AS fin,
+       i.nombre AS interes_afinado,
+       af.nivel_afinidad AS nivel_afinidad
+ORDER BY af.nivel_afinidad DESC, e.fecha_inicio ASC;
+ 
+// C7
+// Recomendar alojamientos en una ciudad específica basándose en experiencias de amigos
+// (CONOCE_A), filtrando los que el usuario aún no ha visitado
+
+MATCH (u:Usuario {id:'U05'})-[:CONOCE_A]->(amigo:Usuario)-[:SE_HOSPEDÓ]->(a:Alojamiento)-[:LOCALIZADO_EN]->(c:Ciudad {id:'C02'})
+WHERE NOT (u)-[:SE_HOSPEDÓ]->(a)
+RETURN a.nombre AS alojamiento,
+       a.tipo AS tipo,
+       a.estrellas AS estrellas,
+       a.precio_noche AS precio_noche,
+       a.pet_friendly AS pet_friendly,
+       COLLECT(DISTINCT amigo.nombre) AS recomendado_por
+ORDER BY a.estrellas DESC, a.precio_noche ASC;

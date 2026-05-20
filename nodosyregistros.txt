@@ -1,0 +1,118 @@
+// NODOS BASES
+CREATE CONSTRAINT IF NOT EXISTS FOR (u:Usuario)      REQUIRE u.id IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (l:Lugar)        REQUIRE l.id IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (a:Alojamiento)  REQUIRE a.id IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (e:Evento)       REQUIRE e.id IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (c:Ciudad)       REQUIRE c.id IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (i:Interes)      REQUIRE i.id IS UNIQUE;
+ 
+
+// NODOS CIUDAD 
+CREATE (:Ciudad {id:'C01', nombre:'Bogotá',       clima_dominante:'Frío',      altitud:2600, gentilicio:'Bogotano'});
+CREATE (:Ciudad {id:'C02', nombre:'Medellín',     clima_dominante:'Templado',  altitud:1495, gentilicio:'Paisa'});
+CREATE (:Ciudad {id:'C03', nombre:'Cartagena',    clima_dominante:'Tropical',  altitud:2,    gentilicio:'Cartagenero'});
+CREATE (:Ciudad {id:'C04', nombre:'Cali',         clima_dominante:'Cálido',    altitud:1000, gentilicio:'Caleño'});
+CREATE (:Ciudad {id:'C05', nombre:'Santa Marta',  clima_dominante:'Tropical',  altitud:6,    gentilicio:'Samario'});
+CREATE (:Ciudad {id:'C06', nombre:'Bucaramanga',  clima_dominante:'Templado',  altitud:959,  gentilicio:'Bumangués'});
+ 
+// NODOS INTERÉS 
+
+CREATE (:Interes {id:'I01', nombre:'#Aventura'});
+CREATE (:Interes {id:'I02', nombre:'#Gourmet'});
+CREATE (:Interes {id:'I03', nombre:'#Relax'});
+CREATE (:Interes {id:'I04', nombre:'#Arte'});
+CREATE (:Interes {id:'I05', nombre:'#Naturaleza'});
+CREATE (:Interes {id:'I06', nombre:'#Cultura'});
+CREATE (:Interes {id:'I07', nombre:'#Nocturno'});
+CREATE (:Interes {id:'I08', nombre:'#Bienestar'});
+ 
+
+// NODOS LUGAR
+
+CREATE (:Lugar {id:'L01', nombre:'Museo del Oro',               tipo:'Museo',       calificacion_avg:4.8, popularidad_actual:980});
+CREATE (:Lugar {id:'L02', nombre:'Monserrate',                  tipo:'Mirador',     calificacion_avg:4.7, popularidad_actual:1200});
+CREATE (:Lugar {id:'L03', nombre:'La Candelaria',               tipo:'Barrio',      calificacion_avg:4.3, popularidad_actual:870});
+CREATE (:Lugar {id:'L04', nombre:'El Poblado',                  tipo:'Barrio',      calificacion_avg:4.6, popularidad_actual:1100});
+CREATE (:Lugar {id:'L05', nombre:'Parque Arví',                 tipo:'Parque',      calificacion_avg:4.5, popularidad_actual:760});
+CREATE (:Lugar {id:'L06', nombre:'Ciudad Amurallada',           tipo:'Monumento',   calificacion_avg:4.9, popularidad_actual:1500});
+CREATE (:Lugar {id:'L07', nombre:'Playa Bocagrande',            tipo:'Playa',       calificacion_avg:4.2, popularidad_actual:1350});
+CREATE (:Lugar {id:'L08', nombre:'Restaurante Carmen',          tipo:'Restaurante', calificacion_avg:4.7, popularidad_actual:620});
+CREATE (:Lugar {id:'L09', nombre:'Zoológico de Cali',           tipo:'Parque',      calificacion_avg:4.4, popularidad_actual:900});
+CREATE (:Lugar {id:'L10', nombre:'Loma de la Cruz',             tipo:'Mirador',     calificacion_avg:4.3, popularidad_actual:540});
+CREATE (:Lugar {id:'L11', nombre:'Parque Tayrona',              tipo:'Parque',      calificacion_avg:4.9, popularidad_actual:1800});
+CREATE (:Lugar {id:'L12', nombre:'Centro Histórico Santa Marta',tipo:'Barrio',      calificacion_avg:4.1, popularidad_actual:670});
+CREATE (:Lugar {id:'L13', nombre:'Parque Nacional del Chicamocha', tipo:'Parque',   calificacion_avg:4.6, popularidad_actual:850});
+CREATE (:Lugar {id:'L14', nombre:'Galería de Arte Contemporáneo',  tipo:'Galería',  calificacion_avg:4.2, popularidad_actual:310});
+CREATE (:Lugar {id:'L15', nombre:'Mercado de Paloquemao',       tipo:'Mercado',     calificacion_avg:4.5, popularidad_actual:730});
+CREATE (:Lugar {id:'L16', nombre:'Teatro Metropolitano',        tipo:'Teatro',      calificacion_avg:4.6, popularidad_actual:480});
+CREATE (:Lugar {id:'L17', nombre:'Spa Zen Medellín',            tipo:'Spa',         calificacion_avg:4.8, popularidad_actual:290});
+CREATE (:Lugar {id:'L18', nombre:'Bar Andrés Carne de Res',     tipo:'Bar',         calificacion_avg:4.5, popularidad_actual:1050});
+CREATE (:Lugar {id:'L19', nombre:'Jardín Botánico de Bogotá',   tipo:'Parque',      calificacion_avg:4.4, popularidad_actual:660});
+CREATE (:Lugar {id:'L20', nombre:'Castillo de San Felipe',      tipo:'Monumento',   calificacion_avg:4.7, popularidad_actual:1100});
+ 
+
+//  NODOS ALOJAMIENTO 
+
+CREATE (:Alojamiento {id:'A01', nombre:'Hotel Tequendama',       estrellas:5, precio_noche:380000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A02', nombre:'Hostal Andino',          estrellas:2, precio_noche:55000,  tipo:'Hostal',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A03', nombre:'Hotel Dann Carlton',     estrellas:5, precio_noche:420000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A04', nombre:'Hostal Casa Kiwi',       estrellas:2, precio_noche:48000,  tipo:'Hostal',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A05', nombre:'Hotel Charleston',       estrellas:5, precio_noche:650000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A06', nombre:'Hotel Caribe',           estrellas:4, precio_noche:290000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A07', nombre:'Hostal Mamallena',       estrellas:2, precio_noche:42000,  tipo:'Hostal',     pet_friendly:false});
+CREATE (:Alojamiento {id:'A08', nombre:'Hotel Intercontinental', estrellas:5, precio_noche:510000, tipo:'Hotel',      pet_friendly:true});
+CREATE (:Alojamiento {id:'A09', nombre:'Hostal El Viajero',      estrellas:2, precio_noche:50000,  tipo:'Hostal',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A10', nombre:'Hotel Irotama Resort',   estrellas:4, precio_noche:340000, tipo:'Resort',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A11', nombre:'Hotel Dann Carlton Bucaramanga', estrellas:5, precio_noche:390000, tipo:'Hotel', pet_friendly:false});
+CREATE (:Alojamiento {id:'A12', nombre:'Hostal La Floresta',     estrellas:2, precio_noche:45000,  tipo:'Hostal',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A13', nombre:'Hotel NH Medellín',      estrellas:4, precio_noche:320000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A14', nombre:'Hotel Tequendama Cali',  estrellas:4, precio_noche:270000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A15', nombre:'Hostal Cali Roots',      estrellas:2, precio_noche:38000,  tipo:'Hostal',     pet_friendly:true});
+CREATE (:Alojamiento {id:'A16', nombre:'Hotel Estelar Bogotá',   estrellas:4, precio_noche:310000, tipo:'Hotel',      pet_friendly:false});
+CREATE (:Alojamiento {id:'A17', nombre:'Hotel Tequendama Medellín', estrellas:4, precio_noche:295000, tipo:'Hotel',   pet_friendly:false});
+CREATE (:Alojamiento {id:'A18', nombre:'Hostal Tayrona Eco',     estrellas:2, precio_noche:60000,  tipo:'Hostal',     pet_friendly:true});
+ 
+
+// NODOS EVENTO 
+
+CREATE (:Evento {id:'E01', nombre:'Festival de Verano Bogotá',    fecha_inicio:'2026-07-01', fecha_fin:'2026-07-15', tipo:'Festival', tematica:'#Cultura',    sold_out:false});
+CREATE (:Evento {id:'E02', nombre:'Feria de las Flores',          fecha_inicio:'2026-08-01', fecha_fin:'2026-08-10', tipo:'Feria',    tematica:'#Naturaleza',  sold_out:false});
+CREATE (:Evento {id:'E03', nombre:'Hay Festival Cartagena',       fecha_inicio:'2026-01-28', fecha_fin:'2026-02-01', tipo:'Festival', tematica:'#Arte',        sold_out:true});
+CREATE (:Evento {id:'E04', nombre:'Festival Internacional de Jazz', fecha_inicio:'2026-06-10', fecha_fin:'2026-06-15', tipo:'Festival', tematica:'#Nocturno',  sold_out:false});
+CREATE (:Evento {id:'E05', nombre:'Feria de Cali',                fecha_inicio:'2026-12-25', fecha_fin:'2026-12-30', tipo:'Feria',    tematica:'#Cultura',    sold_out:false});
+CREATE (:Evento {id:'E06', nombre:'Festival Gastronómico Bogotá', fecha_inicio:'2026-09-05', fecha_fin:'2026-09-08', tipo:'Festival', tematica:'#Gourmet',    sold_out:false});
+CREATE (:Evento {id:'E07', nombre:'Carnaval de Barranquilla',     fecha_inicio:'2026-02-14', fecha_fin:'2026-02-18', tipo:'Festival', tematica:'#Cultura',    sold_out:true});
+CREATE (:Evento {id:'E08', nombre:'Festival de Cine de Cartagena',fecha_inicio:'2026-03-01', fecha_fin:'2026-03-06', tipo:'Festival', tematica:'#Arte',        sold_out:false});
+CREATE (:Evento {id:'E09', nombre:'Expo Aventura Medellín',       fecha_inicio:'2026-05-20', fecha_fin:'2026-05-22', tipo:'Feria',    tematica:'#Aventura',   sold_out:false});
+CREATE (:Evento {id:'E10', nombre:'Festival Bienestar y Yoga',    fecha_inicio:'2026-04-10', fecha_fin:'2026-04-12', tipo:'Festival', tematica:'#Bienestar',  sold_out:false});
+CREATE (:Evento {id:'E11', nombre:'Feria del Libro Bogotá',       fecha_inicio:'2026-04-22', fecha_fin:'2026-05-06', tipo:'Feria',    tematica:'#Cultura',    sold_out:false});
+CREATE (:Evento {id:'E12', nombre:'Festival de Arte Urbano Cali', fecha_inicio:'2026-10-01', fecha_fin:'2026-10-05', tipo:'Festival', tematica:'#Arte',        sold_out:false});
+CREATE (:Evento {id:'E13', nombre:'Tour Gastronómico Santa Marta',fecha_inicio:'2026-11-10', fecha_fin:'2026-11-12', tipo:'Festival', tematica:'#Gourmet',    sold_out:false});
+CREATE (:Evento {id:'E14', nombre:'Noche de Museos Bogotá',       fecha_inicio:'2026-05-23', fecha_fin:'2026-05-23', tipo:'Festival', tematica:'#Arte',        sold_out:false});
+CREATE (:Evento {id:'E15', nombre:'Festival Eco Tayrona',         fecha_inicio:'2026-06-20', fecha_fin:'2026-06-25', tipo:'Festival', tematica:'#Naturaleza',  sold_out:false});
+CREATE (:Evento {id:'E16', nombre:'Congreso de Innovación BGA',   fecha_inicio:'2026-08-15', fecha_fin:'2026-08-17', tipo:'Feria',    tematica:'#Cultura',    sold_out:false});
+CREATE (:Evento {id:'E17', nombre:'Festival de la Salsa Cali',    fecha_inicio:'2026-09-15', fecha_fin:'2026-09-20', tipo:'Festival', tematica:'#Nocturno',   sold_out:true});
+CREATE (:Evento {id:'E18', nombre:'Retiro de Meditación Andina',  fecha_inicio:'2026-07-10', fecha_fin:'2026-07-14', tipo:'Festival', tematica:'#Relax',      sold_out:false});
+ 
+// NODOS USUARIO 
+
+CREATE (:Usuario {id:'U01', nombre:'Valeria Torres',    nacionalidad:'Colombiana',  presupuesto_lvl:3, intereses:['#Gourmet','#Arte'],       nivel_experto:87});
+CREATE (:Usuario {id:'U02', nombre:'Santiago Ruiz',     nacionalidad:'Colombiano',  presupuesto_lvl:2, intereses:['#Aventura','#Naturaleza'], nivel_experto:65});
+CREATE (:Usuario {id:'U03', nombre:'Camila Herrera',    nacionalidad:'Venezolana',  presupuesto_lvl:1, intereses:['#Relax','#Bienestar'],     nivel_experto:40});
+CREATE (:Usuario {id:'U04', nombre:'Andrés Ospina',     nacionalidad:'Colombiano',  presupuesto_lvl:4, intereses:['#Nocturno','#Gourmet'],    nivel_experto:92});
+CREATE (:Usuario {id:'U05', nombre:'Laura Mejía',       nacionalidad:'Colombiana',  presupuesto_lvl:3, intereses:['#Arte','#Cultura'],        nivel_experto:78});
+CREATE (:Usuario {id:'U06', nombre:'Julián Castro',     nacionalidad:'Ecuatoriano', presupuesto_lvl:2, intereses:['#Aventura','#Naturaleza'], nivel_experto:55});
+CREATE (:Usuario {id:'U07', nombre:'Natalia Gómez',     nacionalidad:'Colombiana',  presupuesto_lvl:4, intereses:['#Gourmet','#Relax'],       nivel_experto:95});
+CREATE (:Usuario {id:'U08', nombre:'Felipe Vargas',     nacionalidad:'Colombiano',  presupuesto_lvl:2, intereses:['#Cultura','#Arte'],        nivel_experto:60});
+CREATE (:Usuario {id:'U09', nombre:'Isabella Mora',     nacionalidad:'Argentina',   presupuesto_lvl:3, intereses:['#Bienestar','#Relax'],     nivel_experto:72});
+CREATE (:Usuario {id:'U10', nombre:'Diego Salazar',     nacionalidad:'Colombiano',  presupuesto_lvl:1, intereses:['#Aventura','#Nocturno'],   nivel_experto:35});
+CREATE (:Usuario {id:'U11', nombre:'Sofía Pineda',      nacionalidad:'Colombiana',  presupuesto_lvl:3, intereses:['#Gourmet','#Cultura'],     nivel_experto:80});
+CREATE (:Usuario {id:'U12', nombre:'Mateo Ramos',       nacionalidad:'Mexicano',    presupuesto_lvl:4, intereses:['#Arte','#Nocturno'],       nivel_experto:88});
+CREATE (:Usuario {id:'U13', nombre:'Daniela Ríos',      nacionalidad:'Colombiana',  presupuesto_lvl:2, intereses:['#Naturaleza','#Aventura'], nivel_experto:50});
+CREATE (:Usuario {id:'U14', nombre:'Sebastián López',   nacionalidad:'Colombiano',  presupuesto_lvl:3, intereses:['#Cultura','#Gourmet'],     nivel_experto:74});
+CREATE (:Usuario {id:'U15', nombre:'Manuela Castillo',  nacionalidad:'Colombiana',  presupuesto_lvl:1, intereses:['#Relax','#Naturaleza'],    nivel_experto:28});
+CREATE (:Usuario {id:'U16', nombre:'Ricardo Peña',      nacionalidad:'Peruano',     presupuesto_lvl:4, intereses:['#Gourmet','#Arte'],        nivel_experto:91});
+CREATE (:Usuario {id:'U17', nombre:'Ana Belén Suárez',  nacionalidad:'Colombiana',  presupuesto_lvl:2, intereses:['#Bienestar','#Cultura'],   nivel_experto:63});
+CREATE (:Usuario {id:'U18', nombre:'Carlos Mendoza',    nacionalidad:'Colombiano',  presupuesto_lvl:3, intereses:['#Nocturno','#Aventura'],   nivel_experto:76});
+CREATE (:Usuario {id:'U19', nombre:'Mariana Jiménez',   nacionalidad:'Colombiana',  presupuesto_lvl:4, intereses:['#Arte','#Relax'],          nivel_experto:89});
+CREATE (:Usuario {id:'U20', nombre:'Tomás Guerrero',    nacionalidad:'Colombiano',  presupuesto_lvl:2, intereses:['#Cultura','#Naturaleza'],  nivel_experto:47});

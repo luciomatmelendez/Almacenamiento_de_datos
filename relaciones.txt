@@ -1,0 +1,286 @@
+
+// RELACIONES VIVE_EN
+
+MATCH (u:Usuario {id:'U01'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Chapinero',    tiempo_viviendo:5}]->(c);
+MATCH (u:Usuario {id:'U02'}), (c:Ciudad {id:'C02'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'El Poblado',   tiempo_viviendo:3}]->(c);
+MATCH (u:Usuario {id:'U03'}), (c:Ciudad {id:'C04'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Granada',      tiempo_viviendo:2}]->(c);
+MATCH (u:Usuario {id:'U04'}), (c:Ciudad {id:'C02'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Laureles',     tiempo_viviendo:8}]->(c);
+MATCH (u:Usuario {id:'U05'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Usaquén',      tiempo_viviendo:6}]->(c);
+MATCH (u:Usuario {id:'U06'}), (c:Ciudad {id:'C03'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Bocagrande',   tiempo_viviendo:1}]->(c);
+MATCH (u:Usuario {id:'U07'}), (c:Ciudad {id:'C02'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'El Poblado',   tiempo_viviendo:10}]->(c);
+MATCH (u:Usuario {id:'U08'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'La Candelaria',tiempo_viviendo:4}]->(c);
+MATCH (u:Usuario {id:'U09'}), (c:Ciudad {id:'C05'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'El Rodadero',  tiempo_viviendo:3}]->(c);
+MATCH (u:Usuario {id:'U10'}), (c:Ciudad {id:'C04'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Juanchito',    tiempo_viviendo:2}]->(c);
+MATCH (u:Usuario {id:'U11'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Teusaquillo',  tiempo_viviendo:7}]->(c);
+MATCH (u:Usuario {id:'U12'}), (c:Ciudad {id:'C03'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Centro',       tiempo_viviendo:2}]->(c);
+MATCH (u:Usuario {id:'U13'}), (c:Ciudad {id:'C05'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Mamatoco',     tiempo_viviendo:4}]->(c);
+MATCH (u:Usuario {id:'U14'}), (c:Ciudad {id:'C02'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Envigado',     tiempo_viviendo:5}]->(c);
+MATCH (u:Usuario {id:'U15'}), (c:Ciudad {id:'C06'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Cabecera',     tiempo_viviendo:9}]->(c);
+MATCH (u:Usuario {id:'U16'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Zona Rosa',    tiempo_viviendo:3}]->(c);
+MATCH (u:Usuario {id:'U17'}), (c:Ciudad {id:'C06'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Mejoras Públicas', tiempo_viviendo:6}]->(c);
+MATCH (u:Usuario {id:'U18'}), (c:Ciudad {id:'C04'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'San Fernando', tiempo_viviendo:4}]->(c);
+MATCH (u:Usuario {id:'U19'}), (c:Ciudad {id:'C02'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Belén',        tiempo_viviendo:2}]->(c);
+MATCH (u:Usuario {id:'U20'}), (c:Ciudad {id:'C01'}) CREATE (u)-[:VIVE_EN {barrio_residencia:'Suba',         tiempo_viviendo:11}]->(c);
+ 
+
+// RELACIONES - VISITO
+
+MATCH (u:Usuario {id:'U01'}), (l:Lugar {id:'L01'}) CREATE (u)-[:VISITÓ {fecha:'2025-03-10', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U01'}), (l:Lugar {id:'L08'}) CREATE (u)-[:VISITÓ {fecha:'2025-04-22', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U01'}), (l:Lugar {id:'L14'}) CREATE (u)-[:VISITÓ {fecha:'2025-06-05', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U02'}), (l:Lugar {id:'L05'}) CREATE (u)-[:VISITÓ {fecha:'2025-02-15', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U02'}), (l:Lugar {id:'L11'}) CREATE (u)-[:VISITÓ {fecha:'2025-07-20', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U02'}), (l:Lugar {id:'L13'}) CREATE (u)-[:VISITÓ {fecha:'2025-08-10', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U03'}), (l:Lugar {id:'L17'}) CREATE (u)-[:VISITÓ {fecha:'2025-01-18', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U04'}), (l:Lugar {id:'L04'}) CREATE (u)-[:VISITÓ {fecha:'2025-05-30', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U04'}), (l:Lugar {id:'L08'}) CREATE (u)-[:VISITÓ {fecha:'2025-06-14', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U04'}), (l:Lugar {id:'L18'}) CREATE (u)-[:VISITÓ {fecha:'2025-09-02', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U05'}), (l:Lugar {id:'L01'}) CREATE (u)-[:VISITÓ {fecha:'2025-03-22', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U05'}), (l:Lugar {id:'L14'}) CREATE (u)-[:VISITÓ {fecha:'2025-04-10', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U05'}), (l:Lugar {id:'L16'}) CREATE (u)-[:VISITÓ {fecha:'2025-11-05', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U06'}), (l:Lugar {id:'L11'}) CREATE (u)-[:VISITÓ {fecha:'2025-07-01', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U06'}), (l:Lugar {id:'L13'}) CREATE (u)-[:VISITÓ {fecha:'2025-08-20', puntuacion:3, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U07'}), (l:Lugar {id:'L08'}) CREATE (u)-[:VISITÓ {fecha:'2025-02-28', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U07'}), (l:Lugar {id:'L15'}) CREATE (u)-[:VISITÓ {fecha:'2025-05-15', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U08'}), (l:Lugar {id:'L03'}) CREATE (u)-[:VISITÓ {fecha:'2025-01-25', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U08'}), (l:Lugar {id:'L16'}) CREATE (u)-[:VISITÓ {fecha:'2025-10-12', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U09'}), (l:Lugar {id:'L17'}) CREATE (u)-[:VISITÓ {fecha:'2025-03-05', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U10'}), (l:Lugar {id:'L10'}) CREATE (u)-[:VISITÓ {fecha:'2025-09-18', puntuacion:3, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U10'}), (l:Lugar {id:'L18'}) CREATE (u)-[:VISITÓ {fecha:'2025-11-22', puntuacion:4, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U11'}), (l:Lugar {id:'L01'}) CREATE (u)-[:VISITÓ {fecha:'2025-04-01', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U11'}), (l:Lugar {id:'L15'}) CREATE (u)-[:VISITÓ {fecha:'2025-06-20', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U12'}), (l:Lugar {id:'L06'}) CREATE (u)-[:VISITÓ {fecha:'2025-02-10', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U12'}), (l:Lugar {id:'L20'}) CREATE (u)-[:VISITÓ {fecha:'2025-03-30', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U13'}), (l:Lugar {id:'L11'}) CREATE (u)-[:VISITÓ {fecha:'2025-07-12', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U14'}), (l:Lugar {id:'L04'}) CREATE (u)-[:VISITÓ {fecha:'2025-05-08', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U14'}), (l:Lugar {id:'L08'}) CREATE (u)-[:VISITÓ {fecha:'2025-08-25', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U15'}), (l:Lugar {id:'L19'}) CREATE (u)-[:VISITÓ {fecha:'2025-04-18', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U16'}), (l:Lugar {id:'L01'}) CREATE (u)-[:VISITÓ {fecha:'2025-03-15', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U16'}), (l:Lugar {id:'L08'}) CREATE (u)-[:VISITÓ {fecha:'2025-07-04', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U17'}), (l:Lugar {id:'L17'}) CREATE (u)-[:VISITÓ {fecha:'2025-02-20', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U18'}), (l:Lugar {id:'L09'}) CREATE (u)-[:VISITÓ {fecha:'2025-06-28', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U18'}), (l:Lugar {id:'L18'}) CREATE (u)-[:VISITÓ {fecha:'2025-10-31', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U19'}), (l:Lugar {id:'L14'}) CREATE (u)-[:VISITÓ {fecha:'2025-05-22', puntuacion:5, es_favorito:true}]->(l);
+MATCH (u:Usuario {id:'U19'}), (l:Lugar {id:'L16'}) CREATE (u)-[:VISITÓ {fecha:'2025-09-10', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U20'}), (l:Lugar {id:'L02'}) CREATE (u)-[:VISITÓ {fecha:'2025-01-30', puntuacion:4, es_favorito:false}]->(l);
+MATCH (u:Usuario {id:'U20'}), (l:Lugar {id:'L19'}) CREATE (u)-[:VISITÓ {fecha:'2025-11-15', puntuacion:5, es_favorito:true}]->(l);
+ 
+
+// RELACIONES SE_HOSPEDO
+
+MATCH (u:Usuario {id:'U01'}), (a:Alojamiento {id:'A01'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Placer',   mes_viaje:'Marzo'}]->(a);
+MATCH (u:Usuario {id:'U02'}), (a:Alojamiento {id:'A04'}) CREATE (u)-[:SE_HOSPEDÓ {noches:5, motivo:'Placer',   mes_viaje:'Febrero'}]->(a);
+MATCH (u:Usuario {id:'U03'}), (a:Alojamiento {id:'A15'}) CREATE (u)-[:SE_HOSPEDÓ {noches:7, motivo:'Placer',   mes_viaje:'Enero'}]->(a);
+MATCH (u:Usuario {id:'U04'}), (a:Alojamiento {id:'A05'}) CREATE (u)-[:SE_HOSPEDÓ {noches:2, motivo:'Negocios', mes_viaje:'Mayo'}]->(a);
+MATCH (u:Usuario {id:'U04'}), (a:Alojamiento {id:'A16'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Negocios', mes_viaje:'Septiembre'}]->(a);
+MATCH (u:Usuario {id:'U05'}), (a:Alojamiento {id:'A02'}) CREATE (u)-[:SE_HOSPEDÓ {noches:4, motivo:'Placer',   mes_viaje:'Abril'}]->(a);
+MATCH (u:Usuario {id:'U06'}), (a:Alojamiento {id:'A07'}) CREATE (u)-[:SE_HOSPEDÓ {noches:6, motivo:'Placer',   mes_viaje:'Julio'}]->(a);
+MATCH (u:Usuario {id:'U07'}), (a:Alojamiento {id:'A03'}) CREATE (u)-[:SE_HOSPEDÓ {noches:4, motivo:'Placer',   mes_viaje:'Febrero'}]->(a);
+MATCH (u:Usuario {id:'U07'}), (a:Alojamiento {id:'A05'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Placer',   mes_viaje:'Junio'}]->(a);
+MATCH (u:Usuario {id:'U08'}), (a:Alojamiento {id:'A09'}) CREATE (u)-[:SE_HOSPEDÓ {noches:2, motivo:'Placer',   mes_viaje:'Enero'}]->(a);
+MATCH (u:Usuario {id:'U09'}), (a:Alojamiento {id:'A10'}) CREATE (u)-[:SE_HOSPEDÓ {noches:5, motivo:'Placer',   mes_viaje:'Marzo'}]->(a);
+MATCH (u:Usuario {id:'U10'}), (a:Alojamiento {id:'A12'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Placer',   mes_viaje:'Septiembre'}]->(a);
+MATCH (u:Usuario {id:'U11'}), (a:Alojamiento {id:'A16'}) CREATE (u)-[:SE_HOSPEDÓ {noches:2, motivo:'Negocios', mes_viaje:'Abril'}]->(a);
+MATCH (u:Usuario {id:'U12'}), (a:Alojamiento {id:'A06'}) CREATE (u)-[:SE_HOSPEDÓ {noches:7, motivo:'Placer',   mes_viaje:'Febrero'}]->(a);
+MATCH (u:Usuario {id:'U13'}), (a:Alojamiento {id:'A18'}) CREATE (u)-[:SE_HOSPEDÓ {noches:4, motivo:'Placer',   mes_viaje:'Julio'}]->(a);
+MATCH (u:Usuario {id:'U14'}), (a:Alojamiento {id:'A13'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Negocios', mes_viaje:'Agosto'}]->(a);
+MATCH (u:Usuario {id:'U15'}), (a:Alojamiento {id:'A09'}) CREATE (u)-[:SE_HOSPEDÓ {noches:2, motivo:'Placer',   mes_viaje:'Abril'}]->(a);
+MATCH (u:Usuario {id:'U16'}), (a:Alojamiento {id:'A01'}) CREATE (u)-[:SE_HOSPEDÓ {noches:5, motivo:'Placer',   mes_viaje:'Marzo'}]->(a);
+MATCH (u:Usuario {id:'U17'}), (a:Alojamiento {id:'A11'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Negocios', mes_viaje:'Agosto'}]->(a);
+MATCH (u:Usuario {id:'U18'}), (a:Alojamiento {id:'A08'}) CREATE (u)-[:SE_HOSPEDÓ {noches:4, motivo:'Placer',   mes_viaje:'Octubre'}]->(a);
+MATCH (u:Usuario {id:'U19'}), (a:Alojamiento {id:'A03'}) CREATE (u)-[:SE_HOSPEDÓ {noches:6, motivo:'Placer',   mes_viaje:'Mayo'}]->(a);
+MATCH (u:Usuario {id:'U20'}), (a:Alojamiento {id:'A02'}) CREATE (u)-[:SE_HOSPEDÓ {noches:3, motivo:'Placer',   mes_viaje:'Enero'}]->(a);
+ 
+
+// RELACIONES RECOMIENDA
+
+MATCH (u:Usuario {id:'U01'}), (l:Lugar {id:'L08'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'VALE10'}]->(l);
+MATCH (u:Usuario {id:'U02'}), (l:Lugar {id:'L11'}) CREATE (u)-[:RECOMIENDA {canal:'WhatsApp',    codigo_descuento:'NAT20'}]->(l);
+MATCH (u:Usuario {id:'U04'}), (l:Lugar {id:'L04'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'POP15'}]->(l);
+MATCH (u:Usuario {id:'U05'}), (l:Lugar {id:'L01'}) CREATE (u)-[:RECOMIENDA {canal:'Boca a boca', codigo_descuento:null}]->(l);
+MATCH (u:Usuario {id:'U07'}), (l:Lugar {id:'L08'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'CHEF25'}]->(l);
+MATCH (u:Usuario {id:'U08'}), (l:Lugar {id:'L16'}) CREATE (u)-[:RECOMIENDA {canal:'WhatsApp',    codigo_descuento:null}]->(l);
+MATCH (u:Usuario {id:'U11'}), (l:Lugar {id:'L15'}) CREATE (u)-[:RECOMIENDA {canal:'Boca a boca', codigo_descuento:null}]->(l);
+MATCH (u:Usuario {id:'U12'}), (l:Lugar {id:'L06'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'CART10'}]->(l);
+MATCH (u:Usuario {id:'U14'}), (l:Lugar {id:'L04'}) CREATE (u)-[:RECOMIENDA {canal:'WhatsApp',    codigo_descuento:'MDE05'}]->(l);
+MATCH (u:Usuario {id:'U16'}), (l:Lugar {id:'L01'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'MUSEO15'}]->(l);
+MATCH (u:Usuario {id:'U18'}), (l:Lugar {id:'L18'}) CREATE (u)-[:RECOMIENDA {canal:'Boca a boca', codigo_descuento:null}]->(l);
+MATCH (u:Usuario {id:'U19'}), (l:Lugar {id:'L14'}) CREATE (u)-[:RECOMIENDA {canal:'Instagram',   codigo_descuento:'ART30'}]->(l);
+ 
+
+// RELACIONES AFÍN_A
+
+MATCH (u:Usuario {id:'U01'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.95}]->(i);
+MATCH (u:Usuario {id:'U01'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.85}]->(i);
+MATCH (u:Usuario {id:'U02'}), (i:Interes {id:'I01'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.90}]->(i);
+MATCH (u:Usuario {id:'U02'}), (i:Interes {id:'I05'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.80}]->(i);
+MATCH (u:Usuario {id:'U03'}), (i:Interes {id:'I03'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.88}]->(i);
+MATCH (u:Usuario {id:'U03'}), (i:Interes {id:'I08'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.75}]->(i);
+MATCH (u:Usuario {id:'U04'}), (i:Interes {id:'I07'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.92}]->(i);
+MATCH (u:Usuario {id:'U04'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.88}]->(i);
+MATCH (u:Usuario {id:'U05'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.93}]->(i);
+MATCH (u:Usuario {id:'U05'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.82}]->(i);
+MATCH (u:Usuario {id:'U06'}), (i:Interes {id:'I01'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.87}]->(i);
+MATCH (u:Usuario {id:'U06'}), (i:Interes {id:'I05'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.78}]->(i);
+MATCH (u:Usuario {id:'U07'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.97}]->(i);
+MATCH (u:Usuario {id:'U07'}), (i:Interes {id:'I03'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.70}]->(i);
+MATCH (u:Usuario {id:'U08'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.85}]->(i);
+MATCH (u:Usuario {id:'U08'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.80}]->(i);
+MATCH (u:Usuario {id:'U09'}), (i:Interes {id:'I08'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.91}]->(i);
+MATCH (u:Usuario {id:'U09'}), (i:Interes {id:'I03'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.86}]->(i);
+MATCH (u:Usuario {id:'U10'}), (i:Interes {id:'I01'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.74}]->(i);
+MATCH (u:Usuario {id:'U10'}), (i:Interes {id:'I07'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.68}]->(i);
+MATCH (u:Usuario {id:'U11'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.89}]->(i);
+MATCH (u:Usuario {id:'U11'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.76}]->(i);
+MATCH (u:Usuario {id:'U12'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.94}]->(i);
+MATCH (u:Usuario {id:'U12'}), (i:Interes {id:'I07'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.83}]->(i);
+MATCH (u:Usuario {id:'U13'}), (i:Interes {id:'I05'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.90}]->(i);
+MATCH (u:Usuario {id:'U13'}), (i:Interes {id:'I01'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.85}]->(i);
+MATCH (u:Usuario {id:'U14'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.79}]->(i);
+MATCH (u:Usuario {id:'U14'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.88}]->(i);
+MATCH (u:Usuario {id:'U15'}), (i:Interes {id:'I03'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.72}]->(i);
+MATCH (u:Usuario {id:'U15'}), (i:Interes {id:'I05'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.65}]->(i);
+MATCH (u:Usuario {id:'U16'}), (i:Interes {id:'I02'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.96}]->(i);
+MATCH (u:Usuario {id:'U16'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.90}]->(i);
+MATCH (u:Usuario {id:'U17'}), (i:Interes {id:'I08'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.84}]->(i);
+MATCH (u:Usuario {id:'U17'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.77}]->(i);
+MATCH (u:Usuario {id:'U18'}), (i:Interes {id:'I07'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.89}]->(i);
+MATCH (u:Usuario {id:'U18'}), (i:Interes {id:'I01'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.81}]->(i);
+MATCH (u:Usuario {id:'U19'}), (i:Interes {id:'I04'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.95}]->(i);
+MATCH (u:Usuario {id:'U19'}), (i:Interes {id:'I03'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.73}]->(i);
+MATCH (u:Usuario {id:'U20'}), (i:Interes {id:'I06'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.82}]->(i);
+MATCH (u:Usuario {id:'U20'}), (i:Interes {id:'I05'}) CREATE (u)-[:AFÍN_A {nivel_afinidad:0.78}]->(i);
+
+// RELACIONES SITUADO_EN (Lugar -> Ciudad)
+
+MATCH (l:Lugar {id:'L01'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'La Candelaria', coordenadas:'4.5981,-74.0758'}]->(c);
+MATCH (l:Lugar {id:'L02'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'Santa Fe',      coordenadas:'4.6097,-74.0559'}]->(c);
+MATCH (l:Lugar {id:'L03'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'La Candelaria', coordenadas:'4.5970,-74.0750'}]->(c);
+MATCH (l:Lugar {id:'L04'}), (c:Ciudad {id:'C02'}) CREATE (l)-[:SITUADO_EN {barrio:'El Poblado',    coordenadas:'6.2087,-75.5752'}]->(c);
+MATCH (l:Lugar {id:'L05'}), (c:Ciudad {id:'C02'}) CREATE (l)-[:SITUADO_EN {barrio:'Santa Elena',   coordenadas:'6.2700,-75.4900'}]->(c);
+MATCH (l:Lugar {id:'L06'}), (c:Ciudad {id:'C03'}) CREATE (l)-[:SITUADO_EN {barrio:'Centro Histórico', coordenadas:'10.4236,-75.5478'}]->(c);
+MATCH (l:Lugar {id:'L07'}), (c:Ciudad {id:'C03'}) CREATE (l)-[:SITUADO_EN {barrio:'Bocagrande',    coordenadas:'10.3997,-75.5490'}]->(c);
+MATCH (l:Lugar {id:'L08'}), (c:Ciudad {id:'C02'}) CREATE (l)-[:SITUADO_EN {barrio:'El Poblado',    coordenadas:'6.2071,-75.5760'}]->(c);
+MATCH (l:Lugar {id:'L09'}), (c:Ciudad {id:'C04'}) CREATE (l)-[:SITUADO_EN {barrio:'Santa Teresita', coordenadas:'3.4516,-76.5320'}]->(c);
+MATCH (l:Lugar {id:'L10'}), (c:Ciudad {id:'C04'}) CREATE (l)-[:SITUADO_EN {barrio:'San Antonio',   coordenadas:'3.4580,-76.5420'}]->(c);
+MATCH (l:Lugar {id:'L11'}), (c:Ciudad {id:'C05'}) CREATE (l)-[:SITUADO_EN {barrio:'Parque Nacional', coordenadas:'11.3147,-73.9946'}]->(c);
+MATCH (l:Lugar {id:'L12'}), (c:Ciudad {id:'C05'}) CREATE (l)-[:SITUADO_EN {barrio:'Centro',         coordenadas:'11.2408,-74.1990'}]->(c);
+MATCH (l:Lugar {id:'L13'}), (c:Ciudad {id:'C06'}) CREATE (l)-[:SITUADO_EN {barrio:'Mesa de los Santos', coordenadas:'6.8720,-72.9870'}]->(c);
+MATCH (l:Lugar {id:'L14'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'Chapinero',     coordenadas:'4.6350,-74.0640'}]->(c);
+MATCH (l:Lugar {id:'L15'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'Los Mártires',  coordenadas:'4.6110,-74.0890'}]->(c);
+MATCH (l:Lugar {id:'L16'}), (c:Ciudad {id:'C02'}) CREATE (l)-[:SITUADO_EN {barrio:'Centro',         coordenadas:'6.2442,-75.5812'}]->(c);
+MATCH (l:Lugar {id:'L17'}), (c:Ciudad {id:'C02'}) CREATE (l)-[:SITUADO_EN {barrio:'Laureles',       coordenadas:'6.2510,-75.5900'}]->(c);
+MATCH (l:Lugar {id:'L18'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'Chía',           coordenadas:'4.8620,-73.9920'}]->(c);
+MATCH (l:Lugar {id:'L19'}), (c:Ciudad {id:'C01'}) CREATE (l)-[:SITUADO_EN {barrio:'Engativá',       coordenadas:'4.6600,-74.0940'}]->(c);
+MATCH (l:Lugar {id:'L20'}), (c:Ciudad {id:'C03'}) CREATE (l)-[:SITUADO_EN {barrio:'San Felipe',     coordenadas:'10.3990,-75.5220'}]->(c);
+ 
+
+// RELACIONES DEFINE_ESTILO (Lugar -> Interés)
+
+MATCH (l:Lugar {id:'L01'}), (i:Interes {id:'I04'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L01'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L02'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L02'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L03'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L04'}), (i:Interes {id:'I07'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L04'}), (i:Interes {id:'I02'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L05'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L05'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L06'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L06'}), (i:Interes {id:'I04'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L07'}), (i:Interes {id:'I03'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L07'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L08'}), (i:Interes {id:'I02'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L09'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L10'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L11'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L11'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L12'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L13'}), (i:Interes {id:'I01'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L13'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L14'}), (i:Interes {id:'I04'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L15'}), (i:Interes {id:'I02'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L15'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L16'}), (i:Interes {id:'I04'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L16'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L17'}), (i:Interes {id:'I08'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L17'}), (i:Interes {id:'I03'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L18'}), (i:Interes {id:'I07'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L19'}), (i:Interes {id:'I05'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L19'}), (i:Interes {id:'I03'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+MATCH (l:Lugar {id:'L20'}), (i:Interes {id:'I06'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Alta'}]->(i);
+MATCH (l:Lugar {id:'L20'}), (i:Interes {id:'I04'}) CREATE (l)-[:DEFINE_ESTILO {relevancia:'Media'}]->(i);
+ 
+
+// RELACIONES LOCALIZADO_EN (Alojamiento -> Ciudad)
+
+MATCH (a:Alojamiento {id:'A01'}), (c:Ciudad {id:'C01'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A02'}), (c:Ciudad {id:'C01'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A03'}), (c:Ciudad {id:'C02'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A04'}), (c:Ciudad {id:'C02'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A05'}), (c:Ciudad {id:'C03'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A06'}), (c:Ciudad {id:'C03'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A07'}), (c:Ciudad {id:'C03'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A08'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A09'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A10'}), (c:Ciudad {id:'C05'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A11'}), (c:Ciudad {id:'C06'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A12'}), (c:Ciudad {id:'C06'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A13'}), (c:Ciudad {id:'C02'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A14'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A15'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A16'}), (c:Ciudad {id:'C01'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+// Cadenas con presencia en múltiples ciudades (para consulta 4)
+MATCH (a:Alojamiento {id:'A17'}), (c:Ciudad {id:'C02'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A17'}), (c:Ciudad {id:'C01'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A17'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A17'}), (c:Ciudad {id:'C06'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A01'}), (c:Ciudad {id:'C02'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A01'}), (c:Ciudad {id:'C04'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A01'}), (c:Ciudad {id:'C03'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+MATCH (a:Alojamiento {id:'A18'}), (c:Ciudad {id:'C05'}) CREATE (a)-[:LOCALIZADO_EN]->(c);
+ 
+
+// RELACIONES OCURRE_EN (Evento -> Ciudad)
+
+MATCH (e:Evento {id:'E01'}), (c:Ciudad {id:'C01'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E02'}), (c:Ciudad {id:'C02'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E03'}), (c:Ciudad {id:'C03'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E04'}), (c:Ciudad {id:'C02'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E05'}), (c:Ciudad {id:'C04'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E06'}), (c:Ciudad {id:'C01'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E07'}), (c:Ciudad {id:'C03'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E08'}), (c:Ciudad {id:'C03'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E09'}), (c:Ciudad {id:'C02'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E10'}), (c:Ciudad {id:'C02'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E11'}), (c:Ciudad {id:'C01'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E12'}), (c:Ciudad {id:'C04'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E13'}), (c:Ciudad {id:'C05'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E14'}), (c:Ciudad {id:'C01'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E15'}), (c:Ciudad {id:'C05'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E16'}), (c:Ciudad {id:'C06'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E17'}), (c:Ciudad {id:'C04'}) CREATE (e)-[:OCURRE_EN]->(c);
+MATCH (e:Evento {id:'E18'}), (c:Ciudad {id:'C06'}) CREATE (e)-[:OCURRE_EN]->(c);
+ 
+
+// RELACIONES - PROMUEVE (Evento -> Interés)
+
+MATCH (e:Evento {id:'E01'}), (i:Interes {id:'I06'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E02'}), (i:Interes {id:'I05'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E03'}), (i:Interes {id:'I04'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E04'}), (i:Interes {id:'I07'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E05'}), (i:Interes {id:'I06'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E06'}), (i:Interes {id:'I02'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E07'}), (i:Interes {id:'I06'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E08'}), (i:Interes {id:'I04'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E09'}), (i:Interes {id:'I01'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E10'}), (i:Interes {id:'I08'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E11'}), (i:Interes {id:'I06'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E12'}), (i:Interes {id:'I04'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E13'}), (i:Interes {id:'I02'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E14'}), (i:Interes {id:'I04'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E15'}), (i:Interes {id:'I05'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E16'}), (i:Interes {id:'I06'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E17'}), (i:Interes {id:'I07'}) CREATE (e)-[:PROMUEVE]->(i);
+MATCH (e:Evento {id:'E18'}), (i:Interes {id:'I03'}) CREATE (e)-[:PROMUEVE]->(i);
+ 
